@@ -1,0 +1,45 @@
+{
+  "name": "tree-sitter-vax-pascal",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for VAX Pascal 4.0",
+  "main": "bindings/node",
+  "types": "bindings/node",
+  "keywords": [
+    "tree-sitter",
+    "parser",
+    "pascal",
+    "vax-pascal"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "node-addon-api": "^8.0.0",
+    "node-gyp-build": "^4.8.0"
+  },
+  "peerDependencies": {
+    "tree-sitter": "^0.22.4"
+  },
+  "peerDependenciesMeta": {
+    "tree-sitter": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.26.0"
+  },
+  "scripts": {
+    "build": "tree-sitter generate && node-gyp build",
+    "test": "tree-sitter test",
+    "parse": "tree-sitter parse"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.vax-pascal",
+      "file-types": [
+        "pas",
+        "p"
+      ],
+      "highlights": "queries/highlights.scm"
+    }
+  ]
+}

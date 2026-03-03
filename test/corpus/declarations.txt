@@ -1,0 +1,192 @@
+==================
+Label declaration
+==================
+
+PROGRAM test;
+LABEL 100, 200;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (label_declaration_section
+            (label
+              (integer_literal))
+            (label
+              (integer_literal))))
+        (compound_statement)))))
+
+==================
+Const declarations
+==================
+
+PROGRAM test;
+CONST
+  max = 100;
+  pi = 3.14159;
+  greeting = 'hello';
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (const_declaration_section
+            (const_definition
+              (identifier)
+              (expression
+                (integer_literal)))
+            (const_definition
+              (identifier)
+              (expression
+                (real_literal)))
+            (const_definition
+              (identifier)
+              (expression
+                (string_literal)))))
+        (compound_statement)))))
+
+==================
+Typed const
+==================
+
+PROGRAM test;
+CONST
+  max : INTEGER = 100;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (const_declaration_section
+            (const_definition
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier)))
+              (expression
+                (integer_literal)))))
+        (compound_statement)))))
+
+==================
+Type declarations
+==================
+
+PROGRAM test;
+TYPE
+  Color = (Red, Green, Blue);
+  SmallInt = 0..255;
+  IntPtr = ^INTEGER;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (type_declaration_section
+            (type_definition
+              (identifier)
+              (type
+                (enumeration_type
+                  (identifier)
+                  (identifier)
+                  (identifier))))
+            (type_definition
+              (identifier)
+              (type
+                (subrange_type
+                  (expression
+                    (integer_literal))
+                  (expression
+                    (integer_literal)))))
+            (type_definition
+              (identifier)
+              (type
+                (pointer_type
+                  (type_identifier
+                    (identifier)))))))
+        (compound_statement)))))
+
+==================
+Var declarations with multiple identifiers
+==================
+
+PROGRAM test;
+VAR
+  x, y, z : REAL;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (identifier)
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement)))))
+
+==================
+Value section
+==================
+
+PROGRAM test;
+VAR
+  x : INTEGER;
+VALUE
+  x := 42;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (declaration_section
+          (value_declaration_section
+            (value_initialization
+              (identifier)
+              (expression
+                (integer_literal)))))
+        (compound_statement)))))

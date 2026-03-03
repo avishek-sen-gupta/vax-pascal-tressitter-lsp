@@ -1,0 +1,24 @@
+node_modules/
+build/
+*.dylib
+*.so
+*.dll
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+.venv/
+
+# Poetry
+lsp/poetry.lock
+
+# OS
+.DS_Store
+
+# Editor
+*.swp
+*.swo
+*~

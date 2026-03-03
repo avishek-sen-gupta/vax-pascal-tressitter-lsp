@@ -1,0 +1,402 @@
+==================
+Arithmetic operators
+==================
+
+PROGRAM test;
+VAR x : INTEGER;
+BEGIN
+  x := 2 + 3 * 4
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (integer_literal))
+                    (expression
+                      (binary_expression
+                        (expression
+                          (integer_literal))
+                        (expression
+                          (integer_literal))))))))))))))
+
+==================
+Exponentiation operator
+==================
+
+PROGRAM test;
+VAR x : REAL;
+BEGIN
+  x := 2 ** 3
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (integer_literal))
+                    (expression
+                      (integer_literal))))))))))))
+
+==================
+Boolean operators
+==================
+
+PROGRAM test;
+VAR a, b : BOOLEAN;
+BEGIN
+  a := b AND NOT a
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (variable_access
+                        (identifier)))
+                    (expression
+                      (unary_expression
+                        (expression
+                          (variable_access
+                            (identifier)))))))))))))))
+
+==================
+AND_THEN and OR_ELSE operators
+==================
+
+PROGRAM test;
+VAR a, b : BOOLEAN;
+BEGIN
+  IF a AND_THEN b THEN
+    writeln('yes');
+  IF a OR_ELSE b THEN
+    writeln('maybe')
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (if_statement
+                condition: (expression
+                  (binary_expression
+                    (expression
+                      (variable_access
+                        (identifier)))
+                    (expression
+                      (variable_access
+                        (identifier)))))
+                consequence: (statement
+                  (procedure_call
+                    name: (identifier)
+                    (actual_parameter_list
+                      (actual_parameter
+                        (expression
+                          (string_literal))))))))
+            (statement
+              (if_statement
+                condition: (expression
+                  (binary_expression
+                    (expression
+                      (variable_access
+                        (identifier)))
+                    (expression
+                      (variable_access
+                        (identifier)))))
+                consequence: (statement
+                  (procedure_call
+                    name: (identifier)
+                    (actual_parameter_list
+                      (actual_parameter
+                        (expression
+                          (string_literal))))))))))))))
+
+==================
+Unary operators
+==================
+
+PROGRAM test;
+VAR x : INTEGER;
+BEGIN
+  x := -x;
+  x := +x
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (unary_expression
+                    (expression
+                      (variable_access
+                        (identifier)))))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (unary_expression
+                    (expression
+                      (variable_access
+                        (identifier)))))))))))))
+
+==================
+Relational operators
+==================
+
+PROGRAM test;
+VAR a : BOOLEAN;
+BEGIN
+  a := 1 < 2;
+  a := 1 <= 2;
+  a := 1 > 2;
+  a := 1 >= 2;
+  a := 1 = 2;
+  a := 1 <> 2
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (integer_literal))
+                    (expression
+                      (integer_literal))))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (integer_literal))
+                    (expression
+                      (integer_literal))))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (integer_literal))
+                    (expression
+                      (integer_literal))))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (integer_literal))
+                    (expression
+                      (integer_literal))))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (integer_literal))
+                    (expression
+                      (integer_literal))))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (integer_literal))
+                    (expression
+                      (integer_literal))))))))))))
+
+==================
+Set constructor
+==================
+
+PROGRAM test;
+VAR s : SET OF INTEGER;
+BEGIN
+  s := [1, 2, 3..10]
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (set_type
+                  (type
+                    (type_identifier
+                      (identifier))))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (set_constructor
+                    (set_member
+                      (expression
+                        (integer_literal)))
+                    (set_member
+                      (expression
+                        (integer_literal)))
+                    (set_member
+                      (expression
+                        (integer_literal))
+                      (expression
+                        (integer_literal)))))))))))))
+
+==================
+NIL literal
+==================
+
+PROGRAM test;
+VAR p : ^INTEGER;
+BEGIN
+  p := NIL
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (pointer_type
+                  (type_identifier
+                    (identifier)))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (nil_literal))))))))))

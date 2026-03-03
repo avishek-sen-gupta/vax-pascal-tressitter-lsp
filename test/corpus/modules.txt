@@ -1,0 +1,81 @@
+==================
+Minimal module
+==================
+
+MODULE mymodule;
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (module
+      name: (identifier))))
+
+==================
+Module with declarations
+==================
+
+MODULE utils;
+VAR
+  count : INTEGER;
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (module
+      name: (identifier)
+      (declaration_section
+        (var_declaration_section
+          (var_declaration
+            (identifier)
+            (type
+              (type_identifier
+                (identifier)))))))))
+
+==================
+Module with TO BEGIN DO and TO END DO
+==================
+
+MODULE lifecycle;
+VAR
+  initialized : BOOLEAN;
+TO BEGIN DO
+  initialized := TRUE;
+TO END DO
+  initialized := FALSE;
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (module
+      name: (identifier)
+      (declaration_section
+        (var_declaration_section
+          (var_declaration
+            (identifier)
+            (type
+              (type_identifier
+                (identifier))))))
+      (to_begin_do
+        (statement_sequence
+          (statement
+            (assignment_statement
+              (variable_access
+                (identifier))
+              (expression
+                (variable_access
+                  (identifier)))))))
+      (to_end_do
+        (statement_sequence
+          (statement
+            (assignment_statement
+              (variable_access
+                (identifier))
+              (expression
+                (variable_access
+                  (identifier))))))))))

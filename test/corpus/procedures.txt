@@ -1,0 +1,211 @@
+==================
+Simple procedure
+==================
+
+PROGRAM test;
+PROCEDURE greet;
+BEGIN
+  writeln('hello')
+END;
+BEGIN
+  greet
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (routine_declaration
+            (procedure_declaration
+              (procedure_heading
+                name: (identifier))
+              (routine_body
+                (block
+                  (compound_statement
+                    (statement_sequence
+                      (statement
+                        (procedure_call
+                          name: (identifier)
+                          (actual_parameter_list
+                            (actual_parameter
+                              (expression
+                                (string_literal)))))))))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (procedure_call
+                name: (identifier)))))))))
+
+==================
+Function with return type
+==================
+
+PROGRAM test;
+FUNCTION square(x : INTEGER) : INTEGER;
+BEGIN
+  square := x * x
+END;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (routine_declaration
+            (function_declaration
+              (function_heading
+                name: (identifier)
+                (formal_parameter_list
+                  (formal_parameter
+                    (value_parameter
+                      (identifier)
+                      (parameter_type
+                        (type
+                          (type_identifier
+                            (identifier)))))))
+                (type_identifier
+                  (identifier)))
+              (routine_body
+                (block
+                  (compound_statement
+                    (statement_sequence
+                      (statement
+                        (assignment_statement
+                          (variable_access
+                            (identifier))
+                          (expression
+                            (binary_expression
+                              (expression
+                                (variable_access
+                                  (identifier)))
+                              (expression
+                                (variable_access
+                                  (identifier))))))))))))))
+        (compound_statement)))))
+
+==================
+Procedure with VAR parameter
+==================
+
+PROGRAM test;
+PROCEDURE increment(VAR x : INTEGER);
+BEGIN
+  x := x + 1
+END;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (routine_declaration
+            (procedure_declaration
+              (procedure_heading
+                name: (identifier)
+                (formal_parameter_list
+                  (formal_parameter
+                    (variable_parameter
+                      (identifier)
+                      (parameter_type
+                        (type
+                          (type_identifier
+                            (identifier))))))))
+              (routine_body
+                (block
+                  (compound_statement
+                    (statement_sequence
+                      (statement
+                        (assignment_statement
+                          (variable_access
+                            (identifier))
+                          (expression
+                            (binary_expression
+                              (expression
+                                (variable_access
+                                  (identifier)))
+                              (expression
+                                (integer_literal)))))))))))))
+        (compound_statement)))))
+
+==================
+Forward declaration
+==================
+
+PROGRAM test;
+PROCEDURE later;
+FORWARD;
+PROCEDURE later;
+BEGIN
+END;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (routine_declaration
+            (procedure_declaration
+              (procedure_heading
+                name: (identifier))
+              (routine_body))))
+        (declaration_section
+          (routine_declaration
+            (procedure_declaration
+              (procedure_heading
+                name: (identifier))
+              (routine_body
+                (block
+                  (compound_statement))))))
+        (compound_statement)))))
+
+==================
+External declaration
+==================
+
+PROGRAM test;
+PROCEDURE sys_exit(code : INTEGER);
+EXTERN;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (routine_declaration
+            (procedure_declaration
+              (procedure_heading
+                name: (identifier)
+                (formal_parameter_list
+                  (formal_parameter
+                    (value_parameter
+                      (identifier)
+                      (parameter_type
+                        (type
+                          (type_identifier
+                            (identifier))))))))
+              (routine_body))))
+        (compound_statement)))))

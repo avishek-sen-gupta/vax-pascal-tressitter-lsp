@@ -1,0 +1,148 @@
+==================
+Minimal program
+==================
+
+PROGRAM hello;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (compound_statement)))))
+
+==================
+Program with file identifiers
+==================
+
+PROGRAM test(input, output);
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (identifier)
+      (identifier)
+      (block
+        (compound_statement)))))
+
+==================
+Program with procedure call
+==================
+
+PROGRAM hello;
+BEGIN
+  writeln('Hello, World!')
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (compound_statement
+          (statement_sequence
+            (statement
+              (procedure_call
+                name: (identifier)
+                (actual_parameter_list
+                  (actual_parameter
+                    (expression
+                      (string_literal))))))))))))
+
+==================
+Program with declarations and statements
+==================
+
+PROGRAM example;
+VAR
+  x : INTEGER;
+  y : INTEGER;
+BEGIN
+  x := 10;
+  y := x + 5;
+  writeln(y)
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (integer_literal))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (binary_expression
+                    (expression
+                      (variable_access
+                        (identifier)))
+                    (expression
+                      (integer_literal))))))
+            (statement
+              (procedure_call
+                name: (identifier)
+                (actual_parameter_list
+                  (actual_parameter
+                    (expression
+                      (variable_access
+                        (identifier)))))))))))))
+
+==================
+Case insensitive keywords
+==================
+
+program Test;
+begin
+  Writeln('test')
+end.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (compound_statement
+          (statement_sequence
+            (statement
+              (procedure_call
+                name: (identifier)
+                (actual_parameter_list
+                  (actual_parameter
+                    (expression
+                      (string_literal))))))))))))

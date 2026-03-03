@@ -1,0 +1,30 @@
+{
+  "grammars": [
+    {
+      "name": "vax_pascal",
+      "camelCase": false,
+      "scope": "source.vax-pascal",
+      "path": ".",
+      "file-types": ["pas", "p"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^vax[-_]?pascal$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for VAX Pascal 4.0",
+    "authors": [],
+    "links": {
+      "repository": "https://github.com/example/tree-sitter-vax-pascal"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

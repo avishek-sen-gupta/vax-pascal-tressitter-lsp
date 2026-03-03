@@ -1,0 +1,359 @@
+==================
+Assignment statement
+==================
+
+PROGRAM test;
+VAR x : INTEGER;
+BEGIN
+  x := 42
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (integer_literal))))))))))
+
+==================
+If-then-else statement
+==================
+
+PROGRAM test;
+VAR x : INTEGER;
+BEGIN
+  IF x > 0 THEN
+    x := 1
+  ELSE
+    x := 0
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (if_statement
+                condition: (expression
+                  (binary_expression
+                    (expression
+                      (variable_access
+                        (identifier)))
+                    (expression
+                      (integer_literal))))
+                consequence: (statement
+                  (assignment_statement
+                    (variable_access
+                      (identifier))
+                    (expression
+                      (integer_literal))))
+                alternative: (statement
+                  (assignment_statement
+                    (variable_access
+                      (identifier))
+                    (expression
+                      (integer_literal))))))))))))
+
+==================
+While statement
+==================
+
+PROGRAM test;
+VAR x : INTEGER;
+BEGIN
+  WHILE x > 0 DO
+    x := x - 1
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (while_statement
+                condition: (expression
+                  (binary_expression
+                    (expression
+                      (variable_access
+                        (identifier)))
+                    (expression
+                      (integer_literal))))
+                body: (statement
+                  (assignment_statement
+                    (variable_access
+                      (identifier))
+                    (expression
+                      (binary_expression
+                        (expression
+                          (variable_access
+                            (identifier)))
+                        (expression
+                          (integer_literal))))))))))))))
+
+==================
+Repeat-until statement
+==================
+
+PROGRAM test;
+VAR x : INTEGER;
+BEGIN
+  REPEAT
+    x := x - 1
+  UNTIL x = 0
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (repeat_statement
+                (statement_sequence
+                  (statement
+                    (assignment_statement
+                      (variable_access
+                        (identifier))
+                      (expression
+                        (binary_expression
+                          (expression
+                            (variable_access
+                              (identifier)))
+                          (expression
+                            (integer_literal)))))))
+                condition: (expression
+                  (binary_expression
+                    (expression
+                      (variable_access
+                        (identifier)))
+                    (expression
+                      (integer_literal))))))))))))
+
+==================
+For-to statement
+==================
+
+PROGRAM test;
+VAR i : INTEGER;
+BEGIN
+  FOR i := 1 TO 10 DO
+    writeln(i)
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (for_statement
+                variable: (identifier)
+                start: (expression
+                  (integer_literal))
+                end: (expression
+                  (integer_literal))
+                body: (statement
+                  (procedure_call
+                    name: (identifier)
+                    (actual_parameter_list
+                      (actual_parameter
+                        (expression
+                          (variable_access
+                            (identifier)))))))))))))))
+
+==================
+Case statement
+==================
+
+PROGRAM test;
+VAR x : INTEGER;
+BEGIN
+  CASE x OF
+    1 : writeln('one');
+    2 : writeln('two');
+    OTHERWISE writeln('other')
+  END
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (case_statement
+                (expression
+                  (variable_access
+                    (identifier)))
+                (case_limb
+                  (case_label
+                    (expression
+                      (integer_literal)))
+                  (statement
+                    (procedure_call
+                      name: (identifier)
+                      (actual_parameter_list
+                        (actual_parameter
+                          (expression
+                            (string_literal)))))))
+                (case_limb
+                  (case_label
+                    (expression
+                      (integer_literal)))
+                  (statement
+                    (procedure_call
+                      name: (identifier)
+                      (actual_parameter_list
+                        (actual_parameter
+                          (expression
+                            (string_literal)))))))
+                (statement_sequence
+                  (statement
+                    (procedure_call
+                      name: (identifier)
+                      (actual_parameter_list
+                        (actual_parameter
+                          (expression
+                            (string_literal)))))))))))))))
+
+==================
+Goto statement
+==================
+
+PROGRAM test;
+LABEL 100;
+BEGIN
+  GOTO 100;
+  100: writeln('here')
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (label_declaration_section
+            (label
+              (integer_literal))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (goto_statement
+                (label
+                  (integer_literal))))
+            (statement
+              (label
+                (integer_literal))
+              (procedure_call
+                name: (identifier)
+                (actual_parameter_list
+                  (actual_parameter
+                    (expression
+                      (string_literal))))))))))))
+
+==================
+Compound statement
+==================
+
+PROGRAM test;
+BEGIN
+  BEGIN
+    writeln('inner')
+  END
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (compound_statement
+          (statement_sequence
+            (statement
+              (compound_statement
+                (statement_sequence
+                  (statement
+                    (procedure_call
+                      name: (identifier)
+                      (actual_parameter_list
+                        (actual_parameter
+                          (expression
+                            (string_literal)))))))))))))))

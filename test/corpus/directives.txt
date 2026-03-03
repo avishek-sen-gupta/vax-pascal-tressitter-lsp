@@ -1,0 +1,62 @@
+==================
+Include directive
+==================
+
+%INCLUDE 'SYSLIB'
+PROGRAM test;
+BEGIN
+END.
+
+---
+
+(source_file
+  (directive
+    (include_directive
+      (string_literal)))
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (compound_statement)))))
+
+==================
+Dictionary directive
+==================
+
+%DICTIONARY 'CDD$TOP.MYAPP.DEFS'
+PROGRAM test;
+BEGIN
+END.
+
+---
+
+(source_file
+  (directive
+    (dictionary_directive
+      (string_literal)))
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (compound_statement)))))
+
+==================
+Title directive
+==================
+
+%TITLE 'My Program'
+PROGRAM test;
+BEGIN
+END.
+
+---
+
+(source_file
+  (directive
+    (title_directive
+      (string_literal)))
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (compound_statement)))))

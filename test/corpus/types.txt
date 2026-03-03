@@ -1,0 +1,303 @@
+==================
+Array type
+==================
+
+PROGRAM test;
+TYPE
+  IntArray = ARRAY[1..10] OF INTEGER;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (type_declaration_section
+            (type_definition
+              (identifier)
+              (type
+                (array_type
+                  (index_type
+                    (type
+                      (subrange_type
+                        (expression
+                          (integer_literal))
+                        (expression
+                          (integer_literal)))))
+                  (type
+                    (type_identifier
+                      (identifier))))))))
+        (compound_statement)))))
+
+==================
+Record type
+==================
+
+PROGRAM test;
+TYPE
+  Point = RECORD
+    x : REAL;
+    y : REAL
+  END;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (type_declaration_section
+            (type_definition
+              (identifier)
+              (type
+                (record_type
+                  (field_list
+                    (field_declaration
+                      (identifier)
+                      (type
+                        (type_identifier
+                          (identifier))))
+                    (field_declaration
+                      (identifier)
+                      (type
+                        (type_identifier
+                          (identifier))))))))))
+        (compound_statement)))))
+
+==================
+Set type
+==================
+
+PROGRAM test;
+TYPE
+  CharSet = SET OF CHAR;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (type_declaration_section
+            (type_definition
+              (identifier)
+              (type
+                (set_type
+                  (type
+                    (type_identifier
+                      (identifier))))))))
+        (compound_statement)))))
+
+==================
+File type
+==================
+
+PROGRAM test;
+TYPE
+  IntFile = FILE OF INTEGER;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (type_declaration_section
+            (type_definition
+              (identifier)
+              (type
+                (file_type
+                  (type
+                    (type_identifier
+                      (identifier))))))))
+        (compound_statement)))))
+
+==================
+VARYING OF CHAR type
+==================
+
+PROGRAM test;
+TYPE
+  VarStr = VARYING[80] OF CHAR;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (type_declaration_section
+            (type_definition
+              (identifier)
+              (type
+                (varying_type
+                  (expression
+                    (integer_literal)))))))
+        (compound_statement)))))
+
+==================
+STRING type
+==================
+
+PROGRAM test;
+VAR
+  s : STRING(80);
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (string_type
+                  (expression
+                    (integer_literal)))))))
+        (compound_statement)))))
+
+==================
+Pointer type
+==================
+
+PROGRAM test;
+TYPE
+  IntPtr = ^INTEGER;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (type_declaration_section
+            (type_definition
+              (identifier)
+              (type
+                (pointer_type
+                  (type_identifier
+                    (identifier)))))))
+        (compound_statement)))))
+
+==================
+Record with variant part
+==================
+
+PROGRAM test;
+TYPE
+  Shape = RECORD
+    CASE kind : INTEGER OF
+      1 : (radius : REAL);
+      2 : (width : REAL; height : REAL)
+  END;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (type_declaration_section
+            (type_definition
+              (identifier)
+              (type
+                (record_type
+                  (field_list
+                    (variant_part
+                      (identifier)
+                      (type_identifier
+                        (identifier))
+                      (variant
+                        (expression
+                          (integer_literal))
+                        (field_list
+                          (field_declaration
+                            (identifier)
+                            (type
+                              (type_identifier
+                                (identifier))))))
+                      (variant
+                        (expression
+                          (integer_literal))
+                        (field_list
+                          (field_declaration
+                            (identifier)
+                            (type
+                              (type_identifier
+                                (identifier))))
+                          (field_declaration
+                            (identifier)
+                            (type
+                              (type_identifier
+                                (identifier)))))))))))))
+        (compound_statement)))))
+
+==================
+Packed array type
+==================
+
+PROGRAM test;
+TYPE
+  Str10 = PACKED ARRAY[1..10] OF CHAR;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (type_declaration_section
+            (type_definition
+              (identifier)
+              (type
+                (packed_type
+                  (array_type
+                    (index_type
+                      (type
+                        (subrange_type
+                          (expression
+                            (integer_literal))
+                          (expression
+                            (integer_literal)))))
+                    (type
+                      (type_identifier
+                        (identifier)))))))))
+        (compound_statement)))))

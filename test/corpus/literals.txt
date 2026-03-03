@@ -1,0 +1,240 @@
+==================
+Integer literals
+==================
+
+PROGRAM test;
+VAR x : INTEGER;
+BEGIN
+  x := 42;
+  x := 0
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (integer_literal))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (integer_literal))))))))))
+
+==================
+Base-N integer notation
+==================
+
+PROGRAM test;
+VAR x : INTEGER;
+BEGIN
+  x := 2#10011;
+  x := 16#FF
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (integer_literal))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (integer_literal))))))))))
+
+==================
+Radix integer notation
+==================
+
+PROGRAM test;
+VAR x : INTEGER;
+BEGIN
+  x := %B'10011';
+  x := %O'77';
+  x := %X'FF'
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (integer_literal))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (integer_literal))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (integer_literal))))))))))
+
+==================
+Real literals
+==================
+
+PROGRAM test;
+VAR x : REAL;
+BEGIN
+  x := 3.14;
+  x := 1.0E10;
+  x := 2.5e-3
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (real_literal))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (real_literal))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (real_literal))))))))))
+
+==================
+String literals
+==================
+
+PROGRAM test;
+VAR s : STRING;
+BEGIN
+  s := 'hello';
+  s := 'it''s';
+  s := ''
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (identifier)
+              (type
+                (string_type)))))
+        (compound_statement
+          (statement_sequence
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (string_literal))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (string_literal))))
+            (statement
+              (assignment_statement
+                (variable_access
+                  (identifier))
+                (expression
+                  (string_literal))))))))))
+
+==================
+Comments
+==================
+
+{ this is a comment }
+PROGRAM test;
+(* another comment *)
+BEGIN
+END.
+
+---
+
+(source_file
+  (comment)
+  (compilation_unit
+    (program
+      name: (identifier)
+      (comment)
+      (block
+        (compound_statement)))))

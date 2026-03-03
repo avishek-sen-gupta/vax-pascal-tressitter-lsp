@@ -1,0 +1,22 @@
+[project]
+name = "vax-pascal-lsp"
+version = "0.1.0"
+description = "Language Server Protocol implementation for VAX Pascal"
+authors = [
+    {name = "none"}
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pygls (>=2.0.1,<3.0.0)",
+    "tree-sitter (>=0.25.2,<0.26.0)",
+    "tree-sitter-language-pack (>=0.13.0,<0.14.0)"
+]
+
+
+[project.scripts]
+vax-pascal-lsp = "vax_pascal_lsp.server:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

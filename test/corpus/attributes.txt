@@ -1,0 +1,76 @@
+==================
+Program with attribute
+==================
+
+[INHERIT('SYSLIB')]
+PROGRAM test;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      (attribute_list
+        (attribute
+          (identifier)
+          (expression
+            (string_literal))))
+      name: (identifier)
+      (block
+        (compound_statement)))))
+
+==================
+Variable with attribute
+==================
+
+PROGRAM test;
+VAR
+  [GLOBAL] count : INTEGER;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      name: (identifier)
+      (block
+        (declaration_section
+          (var_declaration_section
+            (var_declaration
+              (attribute_list
+                (attribute
+                  (identifier)))
+              (identifier)
+              (type
+                (type_identifier
+                  (identifier))))))
+        (compound_statement)))))
+
+==================
+Multiple attributes
+==================
+
+[ALIGNED(4), VOLATILE]
+PROGRAM test;
+BEGIN
+END.
+
+---
+
+(source_file
+  (compilation_unit
+    (program
+      (attribute_list
+        (attribute
+          (identifier)
+          (expression
+            (integer_literal)))
+        (attribute
+          (identifier)))
+      name: (identifier)
+      (block
+        (compound_statement)))))
