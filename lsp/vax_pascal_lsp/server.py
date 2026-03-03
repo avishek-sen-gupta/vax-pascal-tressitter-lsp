@@ -99,6 +99,12 @@ class VaxPascalLanguageServer(LanguageServer):
         def definition(params: lsp.DefinitionParams) -> Optional[lsp.Location]:
             return self._get_definition(params)
 
+        @self.feature(lsp.TEXT_DOCUMENT_REFERENCES)
+        def references(
+            params: lsp.ReferenceParams,
+        ) -> list[lsp.Location]:
+            return self._get_references(params)
+
         @self.feature(lsp.TEXT_DOCUMENT_DOCUMENT_SYMBOL)
         def document_symbol(
             params: lsp.DocumentSymbolParams,
@@ -294,6 +300,43 @@ class VaxPascalLanguageServer(LanguageServer):
             if result:
                 return result
         return None
+
+    def _get_references(
+        self, params: lsp.ReferenceParams
+    ) -> list[lsp.Location]:
+        """Find all references of the identifier under the cursor."""
+        uri = params.text_document.uri
+        tree = self.trees.get(uri)
+        if not tree:
+            return []
+
+        line = params.position.line
+        col = params.position.character
+        node = tree.root_node.descendant_for_point_range(
+            (line, col), (line, col + 1)
+        )
+        if not node or node.type != "identifier" or not node.text:
+            return []
+
+        target_name = node.text.decode("utf-8").upper()
+        locations: list[lsp.Location] = []
+        self._collect_references(tree.root_node, target_name, uri, locations)
+        return locations
+
+    def _collect_references(
+        self, node, target_name: str, uri: str, locations: list
+    ):
+        """Recursively collect all identifier nodes matching target_name."""
+        if node.type == "identifier" and node.text:
+            if node.text.decode("utf-8").upper() == target_name:
+                locations.append(
+                    lsp.Location(
+                        uri=uri,
+                        range=_node_range(node),
+                    )
+                )
+        for child in node.children:
+            self._collect_references(child, target_name, uri, locations)
 
     def _get_document_symbols(
         self, params: lsp.DocumentSymbolParams

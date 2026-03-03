@@ -1,0 +1,80 @@
+{
+  "name": "VAX Pascal",
+  "scopeName": "source.vax-pascal",
+  "patterns": [
+    { "include": "#comment-brace" },
+    { "include": "#comment-paren" },
+    { "include": "#string" },
+    { "include": "#number" },
+    { "include": "#keyword" },
+    { "include": "#type" },
+    { "include": "#constant" },
+    { "include": "#operator" },
+    { "include": "#function-call" }
+  ],
+  "repository": {
+    "comment-brace": {
+      "name": "comment.block.brace.vax-pascal",
+      "begin": "\\{",
+      "end": "\\}"
+    },
+    "comment-paren": {
+      "name": "comment.block.paren.vax-pascal",
+      "begin": "\\(\\*",
+      "end": "\\*\\)"
+    },
+    "string": {
+      "name": "string.quoted.single.vax-pascal",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.vax-pascal",
+          "match": "''"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.vax-pascal",
+          "match": "\\b\\d+\\.\\d+([eE][+-]?\\d+)?\\b"
+        },
+        {
+          "name": "constant.numeric.hex.vax-pascal",
+          "match": "\\$[0-9A-Fa-f]+"
+        },
+        {
+          "name": "constant.numeric.octal.vax-pascal",
+          "match": "%[0-7]+"
+        },
+        {
+          "name": "constant.numeric.integer.vax-pascal",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "keyword": {
+      "name": "keyword.control.vax-pascal",
+      "match": "(?i)\\b(program|module|procedure|function|begin|end|var|const|type|label|value|record|array|set|file|packed|of|if|then|else|case|while|do|repeat|until|for|to|downto|with|goto|and|or|not|div|mod|in|nil|otherwise|forward|external|fortran|readonly|writeonly|unsafe|varying|otherwise|inherit|environment|initialize|finalize)\\b"
+    },
+    "type": {
+      "name": "support.type.vax-pascal",
+      "match": "(?i)\\b(integer|real|single|double|quadruple|char|boolean|string|text|packed_decimal|unsigned|integer16|integer32|integer64)\\b"
+    },
+    "constant": {
+      "name": "constant.language.vax-pascal",
+      "match": "(?i)\\b(true|false|nil|maxint)\\b"
+    },
+    "operator": {
+      "name": "keyword.operator.vax-pascal",
+      "match": ":=|<>|<=|>=|\\.\\.|\\.|\\_|[+\\-*/<>=@^]"
+    },
+    "function-call": {
+      "match": "(?i)\\b(write|writeln|read|readln|new|dispose|open|close|reset|rewrite|get|put|pack|unpack|page|eof|eoln|abs|sqr|sqrt|sin|cos|arctan|exp|ln|trunc|round|ord|chr|succ|pred|odd|length|substr|index|pad|ub|lb|extent|size|address|iaddress|next|date|time|clock|card|find|undefined|zero|halt|assert|linelimit)\\b",
+      "captures": {
+        "1": { "name": "support.function.builtin.vax-pascal" }
+      }
+    }
+  }
+}
